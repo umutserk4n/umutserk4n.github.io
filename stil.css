@@ -29,6 +29,7 @@ h3{font-size:clamp(20px,2vw,23px)}
 @keyframes uc{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
 .kayit{animation:kayit 1.6s steps(2,jump-none) infinite}
 @keyframes kayit{to{opacity:.15}}
+.me{display:inline-flex;align-items:center;gap:12px}.me img{display:block;width:auto;height:40px}
 .bant{background:#173024;border:0;padding-block:56px 64px}
 .sari{background:var(--acc);color:#141414;padding-block:clamp(18px,2vw,24px) clamp(18px,2vw,24px)}
 .sari h1{margin-bottom:6px;font-size:clamp(28px,3vw,36px)}
