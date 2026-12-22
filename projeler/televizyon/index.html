@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Televizyonumu temizledim · Umut Serkan</title>
+<meta name="description" content="Reklam ve gereksiz uygulamalarla dolu televizyonu sade bir ana ekrana çevirdim.">
+<meta name="theme-color" content="#0f1512">
+<link rel="canonical" href="https://umutserkan.com/projeler/televizyon/">
+<link rel="icon" href="/img/ikon.svg?v=4" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://umutserkan.com/projeler/televizyon/">
+<meta property="og:title" content="Televizyonumu temizledim · Umut Serkan">
+<meta property="og:description" content="Reklam ve gereksiz uygulamalarla dolu televizyonu sade bir ana ekrana çevirdim.">
+<meta property="og:image" content="https://umutserkan.com/img/paylasim.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800;900&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/stil.css?v=20">
+</head>
+<body>
+<header><div class="w">
+  <a class="me" href="/"><img src="/img/logo.svg?v=3" width="38" height="40" alt="">Umut Serkan</a>
+  <nav aria-label="Menü"><a href="/#projeler" aria-current="true">Projeler</a><a href="/promptlar/">Promptlar</a><a href="/hakkimda/">Hakkımda</a></nav>
+</div></header>
+
+<main>
+<div class="w detay">
+  <div class="gorsel"><img src="/img/tv-sonra.webp" width="1280" height="720" alt="Temizlikten sonra televizyonun sade ana ekranı"><div class="kucuk k1"><figure><img src="/img/tv-once.webp" width="960" height="450" alt="Temizlikten önce uygulamalarla dolu ekran"><figcaption>Önceki hali</figcaption></figure></div></div>
+  <div class="bilgi">
+    <h1>Televizyonumu temizledim</h1>
+    <p>Televizyonum reklam ve hiç açmadığım uygulamalarla doluydu. 28 uygulamayı kapattım, yerine sade bir ana ekran kurdum.</p>
+    <ul><li>Sadece kullandığım uygulamalar kaldı</li><li>Tek komutla eski haline dönüyor</li><li>Android TV ve Google TV için, bilgisayarda Claude Code gerekiyor</li></ul>
+    <div class="act"><button class="btn y" id="copy" type="button" data-src="/tv/prompt.txt">Promptu kopyala</button><div id="msg" role="status" aria-live="polite"></div><div class="row"><a class="btn" href="/tv/">Adım adım anlatım</a><a class="btn" href="https://www.instagram.com/umutserk4n/">Instagram'da gör</a></div></div>
+    <a class="sonraki" href="/projeler/namaz-vakti/">Diğer proje: Namaz uygulaması →</a>
+  </div>
+</div>
+
+<section class="son"><div class="w follow">
+  <h2>Sıradakini kaçırma</h2>
+  <div class="row"><a class="btn" href="https://www.instagram.com/umutserk4n/">Instagram</a><a class="btn" href="https://www.tiktok.com/@umutserk4n">TikTok</a></div>
+</div></section>
+</main>
+
+<footer><div class="w"><a href="https://www.instagram.com/umutserk4n/" target="_blank" rel="noopener">@umutserk4n</a></div></footer>
+<script>
+{
+  const b=document.getElementById("copy"),m=document.getElementById("msg");
+  let text="";
+  const ready=fetch(b.dataset.src).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{text=t}).catch(()=>{});
+  const old=t=>{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;top:0;opacity:0";document.body.append(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch{}a.remove();return ok};
+  b.addEventListener("click",async()=>{
+    if(!text)await ready;
+    let ok=false;
+    if(text){try{await navigator.clipboard.writeText(text);ok=true}catch{ok=old(text)}}
+    if(!ok){m.textContent="Kopyalanamadı, anlatım sayfasından dene.";return}
+    b.classList.add("done");b.textContent="Kopyalandı";m.textContent="Şimdi bilgisayarda Claude Code'a yapıştır.";
+    setTimeout(()=>{b.classList.remove("done");b.textContent="Promptu kopyala"},4000);
+  });
+}
+</script>
+</body>
+</html>
