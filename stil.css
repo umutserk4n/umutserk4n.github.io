@@ -18,7 +18,7 @@ h2{font-size:clamp(25px,2.6vw,30px);margin-bottom:28px}
 h3{font-size:clamp(20px,2vw,23px)}
 .hero{overflow:hidden;background:linear-gradient(#0f1512 40%,#16241d)}
 .giris{display:grid;grid-template-columns:1.75fr 1fr;gap:28px 48px;align-items:end;padding-block:clamp(20px,4vh,40px) 0}
-.hero h1{font-size:clamp(38px,5vw,58px);line-height:1;white-space:nowrap}
+.hero h1{font-size:clamp(28px,2.5vw,36px);line-height:1.1;white-space:nowrap}
 .hero h1 span{display:block}
 .hero p{color:var(--mut);font-size:17px;line-height:1.45;margin:0 0 22px}
 .masa{display:block;overflow:visible;width:min(100%,1240px,175vh);height:auto;margin:-8px auto 0}
@@ -62,7 +62,7 @@ section{padding-block:52px;border-top:1px solid var(--line)}
 .follow h2{margin:0}
 footer{padding-block:14px;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
 @media(max-width:760px){
- .giris{grid-template-columns:1fr}.hero h1{font-size:clamp(34px,11.5vw,72px)}.masa{width:860px;max-width:none;margin:104px 0 0 calc(50% - 440px)}.genis{display:none}.duvar{transform:translate(576px,-240px)}
+ .giris{grid-template-columns:1fr}.hero h1{font-size:clamp(26px,7.6vw,36px)}.masa{width:860px;max-width:none;margin:104px 0 0 calc(50% - 440px)}.genis{display:none}.duvar{transform:translate(576px,-240px)}
  .etiket,.urun:hover .etiket{transform:scale(1.5);transform-box:fill-box;transform-origin:center}.kagit{height:240px}
  .bant{padding-block:56px 64px}.prompt{grid-template-columns:1fr}.intro{margin-top:-16px}
   section:not(.son){padding-block:56px}
