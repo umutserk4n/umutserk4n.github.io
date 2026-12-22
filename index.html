@@ -3,143 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Umut Serkan · Yapay zekayla yaptıklarım</title>
-<meta name="description" content="Claude'la evdeki işlere çözüm yapıyorum. Projelerim, videolarım ve kopyalayıp kullanabileceğin promptlar burada.">
+<title>Umut Serkan · Projeler, videolar, promptlar</title>
+<meta name="description" content="Merak ediyorum, yapıyorum, paylaşıyorum. Projelerim, videolarım ve kopyalayıp kullanabileceğin promptlar burada.">
 <meta name="theme-color" content="#0f1512">
 <link rel="canonical" href="https://umutserkan.com/">
-<link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/ikon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://umutserkan.com/">
 <meta property="og:title" content="Umut Serkan">
 <meta property="og:description" content="Projelerim, videolarım ve kopyalayıp kullanabileceğin promptlar.">
 <meta property="og:image" content="https://umutserkan.com/img/paylasim.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap">
-<style>
-:root{color-scheme:dark;--bg:#0f1512;--card:#18201c;--line:#2a352f;--ink:#f3f5f2;--mut:#aab4ad;--acc:#ffd43b;--ok:#2ea44f}
-*{box-sizing:border-box;margin:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
-.w{max-width:1120px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left))}
-header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
-.me{display:flex;align-items:center;gap:12px;font-weight:800;text-decoration:none}
-nav{display:flex;gap:4px}
-nav a{padding:10px 12px;text-decoration:none;color:var(--mut);font-weight:600;font-size:16px}
-nav a:hover{color:var(--ink)}
-h1,h2,h3{font-weight:900;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(38px,6vw,64px)}
-h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px}
-h3{font-size:clamp(24px,3vw,32px)}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-block:40px 88px}
-.hero p{color:var(--mut);font-size:19px;margin:20px 0 28px;max-width:34ch}
-.pics{position:relative;padding:0 0 13% 12%}
-.pics img{border-radius:18px;box-shadow:0 24px 60px #0009;border:2px solid #ffffff14}
-.pics .a{width:84%;aspect-ratio:1;object-fit:cover;margin-left:auto;transform:rotate(2deg)}
-.pics .b{position:absolute;left:0;bottom:0;width:66%;transform:rotate(-3deg)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border:2px solid var(--line);border-radius:14px;background:none;color:var(--ink);font:800 17px/1.2 Inter,-apple-system,sans-serif;text-decoration:none;cursor:pointer}
-.btn:hover{border-color:var(--mut)}
-.y{background:var(--acc);border-color:var(--acc);color:#141414}
-.y:hover{background:#ffde66;border-color:#ffde66}
-.done{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-section{padding-block:72px;border-top:1px solid var(--line)}
-.proj{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
-.proj+.proj{margin-top:72px}
-.proj.r>.im{order:2}
-.im img{width:100%;border-radius:18px;border:2px solid #ffffff14}
-.im .sq{aspect-ratio:4/3;object-fit:cover;object-position:50% 100%}
-.proj p{color:var(--mut);margin:14px 0 18px}
-.proj ul{padding-left:20px;margin-bottom:26px}
-.proj li{margin-block:6px}
-.proj li::marker{color:var(--acc)}
-.prompt{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
-.prompt p{color:var(--mut);margin-top:12px}
-.prompt .act{display:grid;gap:12px}
-#msg:empty{display:none}#msg{font-size:15px;text-align:center;color:var(--mut)}
-.follow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
-.follow h2{margin:0}
-footer{padding-block:28px;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
-@media(max-width:760px){
- .hero,.proj,.prompt{grid-template-columns:1fr}
- .hero{gap:36px;padding-block:24px 64px}
- .proj{gap:24px}.proj.r>.im{order:0}
- section{padding-block:56px}
- nav a{padding:10px 8px}
-}
-
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800;900&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/stil.css?v=13">
 </head>
 <body>
 <header><div class="w">
   <a class="me" href="/">Umut Serkan</a>
-  <nav aria-label="Menü"><a href="#projeler">Projeler</a><a href="#promptlar">Promptlar</a></nav>
+  <nav aria-label="Menü"><a href="/#projeler">Projeler</a><a href="/promptlar/">Promptlar</a><a href="/hakkimda/">Hakkımda</a></nav>
 </div></header>
 
 <main>
-<div class="w hero">
-  <div>
-    <h1>Evdeki işleri Claude’la çözüyorum</h1>
-    <p>Yaptıklarımı videoya çekiyorum, kullandığım promptları da burada paylaşıyorum.</p>
-    <div class="row"><a class="btn y" href="#promptlar">Promptlara bak</a><a class="btn" href="#projeler">Projeler</a></div>
+<div class="hero">
+  <div class="w giris">
+    <h1><span>Merak ediyorum,</span> <span>yapıyorum,</span> <span>paylaşıyorum</span></h1>
+    <div>
+      <p>Yaptıklarımı videoya çekiyorum, kullandığım promptları da burada paylaşıyorum.</p>
+      <div class="row"><a class="btn y" href="/promptlar/">Promptlara bak</a><a class="btn" href="#projeler">Projeler</a></div>
+    </div>
   </div>
-  <div class="pics">
-    <img class="a" src="img/namaz.webp" width="1080" height="1090" alt="Yeşil 3D baskı standın içinde namaz vakti ekranı">
-    <img class="b" src="img/tv-sonra.webp" width="1280" height="720" alt="Televizyonun sade ana ekranı">
-  </div>
+  <svg class="masa" viewBox="0 0 1600 540" role="group" aria-label="Çalışma masam, projelerime tıklayabilirsin">
+<defs>
+<radialGradient id="isik" cx=".46" cy=".62" r=".5"><stop offset="0" stop-color="#ffd43b" stop-opacity=".3"/><stop offset=".45" stop-color="#ffd43b" stop-opacity=".09"/><stop offset="1" stop-color="#ffd43b" stop-opacity="0"/></radialGradient>
+<linearGradient id="koni" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffe27a" stop-opacity=".04"/></linearGradient>
+<linearGradient id="ekran" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14705c"/><stop offset="1" stop-color="#0c4a42"/></linearGradient>
+<linearGradient id="tv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a1420"/><stop offset="1" stop-color="#1c0d12"/></linearGradient>
+<linearGradient id="tahta" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b2a1d"/><stop offset=".48" stop-color="#96683a"/><stop offset="1" stop-color="#3b2a1d"/></linearGradient>
+</defs>
+<rect width="1600" height="540" fill="url(#isik)"/>
+<a href="#tv" class="urun duvar" aria-label="Projeye git: Televizyonumu temizledim"><rect x="70" y="96" width="344" height="200" rx="10" fill="#050706"/><rect x="70" y="96" width="344" height="200" rx="10" fill="none" stroke="#3a4a42" stroke-width="2"/><image href="/img/tv-sonra.webp" x="78" y="104" width="328" height="184.5" preserveAspectRatio="xMidYMid slice"/><g class="etiket"><rect x="167.0" y="314" width="150" height="34" rx="17" fill="#ffd43b"/><text x="242" y="337" font-size="17" font-weight="700" fill="#141414" text-anchor="middle">TV ana ekranı</text></g></a>
+<g class="genis"><rect x="1210" y="212" width="310" height="12" rx="3" fill="#6b4a2c"/><path d="M1210 224h310l-10 10h-290z" fill="#0a0e0c" opacity=".5"/>
+<rect x="1234" y="132" width="24" height="80" rx="3" fill="#e8574a"/><rect x="1262" y="146" width="20" height="66" rx="3" fill="#d9e4dc"/><rect x="1286" y="124" width="28" height="88" rx="3" fill="#2f7d54"/><path d="M1322 212l18-76 21 5-17 71z" fill="#ffd43b"/>
+<path d="M1420 172h54l-8 40h-38z" fill="#c96f45"/><path d="M1456 172h18l-8 40h-14z" fill="#a4552f"/><path d="M1446 174c-4-34-30-42-44-40 4 24 20 40 44 40zM1448 174c-2-44 14-62 32-66 6 28-6 56-32 66zM1449 174c10-26 32-32 50-28-6 20-26 30-50 28z" fill="#3aa76d"/></g>
+<path d="M-3000 452h7600v88H-3000z" fill="#2a1e15"/><path d="M-3000 446h7600v16H-3000z" fill="#3b2a1d"/><path d="M0 446h1600v16H0z" fill="url(#tahta)"/>
+<path class="huzme" d="M560 212L508 446h420L640 180z" fill="url(#koni)"/>
+<g><path d="M428 446c0-14 20-22 50-22s50 8 50 22z" fill="#c99b12"/><path d="M428 446c0-14 20-22 50-22 8 0 14 0 20 2-26 2-40 8-44 20z" fill="#ffd43b"/><path d="M478 428L430 300 566 172" fill="none" stroke="#d9e4dc" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="430" cy="300" r="11" fill="#ffd43b"/>
+<path d="M546 150l44-26c12-6 24-2 30 8l36 56-100 40-24-56c-4-9 2-16 14-22z" fill="#ffd43b"/><path d="M604 122c8 0 13 4 16 10l36 56-34 14z" fill="#d9a916"/><path d="M556 228l100-40c4 18-10 34-34 44s-56 10-66-4z" fill="#fff3bf"/></g>
+<a href="#namaz" class="urun" aria-label="Projeye git: Babaannem için namaz uygulaması"><g><ellipse cx="770" cy="448" rx="150" ry="7" fill="#000" opacity=".35"/><path d="M660 312h206l8 46H652z" fill="#1c7a48"/><g fill="#0b3a22"><path d="M676 352v-22a6 6 0 0 1 12 0v22z"/><path d="M698 352v-22a6 6 0 0 1 12 0v22z"/><path d="M720 352v-22a6 6 0 0 1 12 0v22z"/><path d="M742 352v-22a6 6 0 0 1 12 0v22z"/><path d="M764 352v-22a6 6 0 0 1 12 0v22z"/><path d="M786 352v-22a6 6 0 0 1 12 0v22z"/><path d="M808 352v-22a6 6 0 0 1 12 0v22z"/><path d="M830 352v-22a6 6 0 0 1 12 0v22z"/></g><path d="M652 344h222l14 102H638z" fill="#27a562"/><path d="M652 344h222l1 8H651z" fill="#5fd394"/><path d="M856 352h19l13 94h-20z" fill="#1c7a48"/>
+<path d="M668 362h190l7 60H661z" fill="#06120f"/><path d="M673 366h180l6 52H667z" fill="url(#ekran)"/><text x="722" y="384" font-size="12" font-weight="600" fill="#cfe9df" text-anchor="middle">Kalan süre</text><text x="722" y="408" font-size="25" font-weight="700" fill="#fff" text-anchor="middle">10:13</text><rect x="776" y="372" width="72" height="40" rx="7" fill="#35d07f"/><text x="812" y="397" font-size="14" font-weight="700" fill="#06351d" text-anchor="middle">Kıldın ✓</text><text x="763" y="439" font-size="13" font-weight="700" fill="#d9f5e6" text-anchor="middle">NAMAZ VAKTİ</text></g><g class="etiket"><rect x="695.0" y="262" width="142" height="34" rx="17" fill="#ffd43b"/><text x="766" y="285" font-size="17" font-weight="700" fill="#141414" text-anchor="middle">Namaz standı</text></g></a>
+<g><ellipse cx="1012" cy="448" rx="118" ry="6" fill="#000" opacity=".35"/><circle cx="1012" cy="208" r="30" fill="#ffd43b"/><circle cx="1012" cy="208" r="20" fill="#d9a916"/><circle cx="1012" cy="208" r="8" fill="#1a221e"/><path d="M914 236h196v14H914z" fill="#5b6b62"/><path d="M914 250h14v178h-14zM1096 250h14v178h-14z" fill="#46544c"/><path d="M914 250h5v178h-5zM1096 250h5v178h-5z" fill="#75867c"/><path d="M904 428h216v18H904z" fill="#5b6b62"/><path d="M904 428h216v4H904z" fill="#8a9b91"/><circle cx="1100" cy="439" r="4" fill="#35d07f"/><path d="M960 442h104" stroke="#1a221e" stroke-width="5"/>
+<g stroke="#ffd43b" stroke-width="7.5" stroke-linecap="round" transform="translate(0 -14)"><path d="M982 438h60"/><path d="M979 431h66"/><path d="M977 424h70"/><path d="M977 417h70"/><path d="M979 410h66"/><path d="M982 403h60"/><path d="M986 396h52"/></g><path d="M928 344h168v8H928z" fill="#8a9b91"/><g class="uc"><path d="M994 328h36v36h-36z" fill="#d9e4dc"/><path d="M1018 328h12v36h-12z" fill="#a9b8af"/><path d="M1004 364h16l-5 11h-6z" fill="#c96f45"/></g></g>
+<g class="genis"><path d="M1330 320l-42 126M1330 320l42 126M1330 320v126" stroke="#46544c" stroke-width="8" stroke-linecap="round"/><rect x="1296" y="238" width="68" height="124" rx="11" fill="#070a08"/><rect x="1301" y="243" width="58" height="114" rx="7" fill="#1d3a2d"/><circle cx="1330" cy="342" r="8" fill="#e8574a"/><circle cx="1330" cy="342" r="11" fill="none" stroke="#fff" stroke-width="2"/><rect x="1310" y="280" width="40" height="7" rx="3.5" fill="#ffd43b"/><rect x="1316" y="292" width="28" height="7" rx="3.5" fill="#fff"/><circle class="kayit" cx="1310" cy="253" r="4" fill="#e8574a"/></g>
+<g class="genis"><path d="M210 396h56v44a6 6 0 0 1-6 6h-44a6 6 0 0 1-6-6z" fill="#d9e4dc"/><path d="M210 396h16v50h-10a6 6 0 0 1-6-6z" fill="#a9b8af"/><path d="M266 406h8a12 12 0 0 1 0 26h-8" fill="none" stroke="#d9e4dc" stroke-width="6"/><path d="M226 384c-6-10 8-14 2-26M246 384c-6-10 8-14 2-26" fill="none" stroke="#d9e4dc" stroke-width="3" stroke-linecap="round" opacity=".35"/><rect x="310" y="434" width="78" height="12" rx="6" fill="#0a0e0c"/><circle cx="322" cy="438" r="2.5" fill="#e8574a"/></g>
+</svg>
 </div>
 
-<section id="projeler"><div class="w">
-  <h2>Projeler</h2>
-
-  <article class="proj">
-    <div class="im"><img class="sq" src="img/namaz.webp" width="1080" height="1090" loading="lazy" alt="Eski telefonda çalışan namaz vakti uygulaması"></div>
-    <div>
+<section id="projeler" class="bant">
+  <div class="w top"><h2>Projeler</h2><div class="row arrows" id="oklar"><button class="btn" id="geri" type="button" aria-label="Önceki proje">←</button><button class="btn" id="ileri" type="button" aria-label="Sonraki proje">→</button></div></div>
+  <div class="slide" id="slide" tabindex="0" role="region" aria-label="Projeler, yana kaydır">
+    <article class="yesil" id="namaz">
+      <img src="/img/namaz.webp?v=2" width="1080" height="1090" alt="Yeşil 3D baskı standın içinde namaz vakti ekranı">
       <h3>Babaannem için namaz uygulaması</h3>
-      <p>Babaannem namazını kılıp kılmadığını unutuyordu. Evde boşta duran eski telefonu ona özel bir ekrana çevirdim.</p>
-      <ul>
-        <li>"Kıldım"a basmazsa sesli uyarı veriyor</li>
-        <li>İnternetsiz çalışıyor, yazıları büyük</li>
-        <li>Standını 3D yazıcıdan bastım</li>
-      </ul>
-      <a class="btn" href="https://www.instagram.com/umutserk4n/">Instagram'da gör</a>
-    </div>
-  </article>
-
-  <article class="proj r">
-    <div class="im"><img src="img/tv-sonra.webp" width="1280" height="720" loading="lazy" alt="Temizlikten sonra televizyonun ana ekranı"></div>
-    <div>
+      <p>Evde boşta duran eski telefonu ona özel bir ekrana çevirdim. "Kıldım"a basmazsa sesli uyarı veriyor. Standını 3D yazıcıdan bastım.</p>
+      <div class="row"><a class="btn" href="https://www.instagram.com/umutserk4n/">Instagram'da gör</a></div>
+    </article>
+    <article class="bordo" id="tv">
+      <img src="/img/tv-sonra.webp" width="1280" height="720" alt="Temizlikten sonra televizyonun sade ana ekranı">
       <h3>Televizyonumu temizledim</h3>
-      <p>Televizyonum reklam ve gereksiz uygulamalarla doluydu. Tek promptla başladım, gerisini Claude yaptı.</p>
-      <ul>
-        <li>28 uygulama kapandı</li>
-        <li>Yerine sade bir ana ekran geldi</li>
-        <li>Tek komutla eski haline dönüyor</li>
-      </ul>
-      <div class="row"><a class="btn y" href="#promptlar">Promptu al</a><a class="btn" href="https://www.instagram.com/umutserk4n/">Instagram'da gör</a></div>
-    </div>
-  </article>
-</div></section>
+      <p>Reklam ve gereksiz uygulamalarla doluydu. 28 uygulama kapandı, yerine sade bir ana ekran geldi. Tek komutla eski haline dönüyor.</p>
+      <div class="row"><a class="btn y" href="/promptlar/">Promptu al</a><a class="btn" href="https://www.instagram.com/umutserk4n/">Instagram'da gör</a></div>
+    </article>
+  </div>
+</section>
 
-<section id="promptlar"><div class="w">
-  <h2>Promptlar</h2>
-  <article class="prompt">
-    <div>
-      <h3>TV temizleme promptu</h3>
-      <p>Android TV ve Google TV için. Bilgisayarda Claude Code gerekiyor, bilgisayar ve televizyon aynı Wi-Fi'da olmalı.</p>
-    </div>
-    <div class="act">
-      <button class="btn y" id="copy" type="button" data-src="tv/prompt.txt">Promptu kopyala</button>
-      <a class="btn" href="tv/">Adım adım anlatım</a>
-      <div id="msg" role="status" aria-live="polite"></div>
-    </div>
-  </article>
-</div></section>
-
-<section><div class="w follow">
+<section class="son"><div class="w follow">
   <h2>Yeni videolar burada</h2>
   <div class="row"><a class="btn" href="https://www.instagram.com/umutserk4n/">Instagram</a><a class="btn" href="https://www.tiktok.com/@umutserk4n">TikTok</a></div>
 </div></section>
@@ -149,18 +86,19 @@ footer{padding-block:28px;color:var(--mut);font-size:15px;border-top:1px solid v
 
 <script>
 {
-  const b=document.getElementById("copy"),m=document.getElementById("msg");
-  let text="";
-  const ready=fetch(b.dataset.src).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>text=t).catch(()=>{});
-  const old=t=>{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;top:0;opacity:0";document.body.append(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch{}a.remove();return ok};
-  b.addEventListener("click",async()=>{
-    if(!text)await ready;
-    let ok=false;
-    if(text){try{await navigator.clipboard.writeText(text);ok=true}catch{ok=old(text)}}
-    if(!ok){m.textContent="Kopyalanamadı, anlatım sayfasından dene.";return}
-    b.classList.add("done");b.textContent="Kopyalandı";m.textContent="Şimdi bilgisayarda Claude Code'a yapıştır.";
-    setTimeout(()=>{b.classList.remove("done");b.textContent="Promptu kopyala"},4000);
-  });
+  const s=document.getElementById("slide"),g=document.getElementById("geri"),i=document.getElementById("ileri");
+  const step=()=>s.children[1].offsetLeft-s.children[0].offsetLeft;
+  const upd=()=>{g.disabled=s.scrollLeft<8;i.disabled=s.scrollLeft+s.clientWidth>s.scrollWidth-8;document.getElementById("oklar").hidden=g.disabled&&i.disabled};
+  g.onclick=()=>s.scrollBy({left:-step()});i.onclick=()=>s.scrollBy({left:step()});
+  document.querySelectorAll(".urun").forEach(a=>a.addEventListener("click",e=>{
+    e.preventDefault();
+    const k=document.querySelector(a.getAttribute("href"));
+    history.replaceState(null,"",a.getAttribute("href"));
+    [...s.children].forEach(x=>x.classList.toggle("secili",x===k));
+    s.scrollTo({left:k.offsetLeft-s.children[0].offsetLeft,behavior:"instant"});
+    document.getElementById("projeler").scrollIntoView();
+  }));
+  s.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
 }
 </script>
 </body>
