@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Umut Serkan · Yapay zekayla yaptıklarım</title>
+<meta name="description" content="Claude'la evdeki işlere çözüm yapıyorum. Projelerim, videolarım ve kopyalayıp kullanabileceğin promptlar burada.">
+<meta name="theme-color" content="#0f1512">
+<link rel="canonical" href="https://umutserkan.com/">
+<link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://umutserkan.com/">
+<meta property="og:title" content="Umut Serkan">
+<meta property="og:description" content="Projelerim, videolarım ve kopyalayıp kullanabileceğin promptlar.">
+<meta property="og:image" content="https://umutserkan.com/img/paylasim.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f1512;--card:#18201c;--line:#2a352f;--ink:#f3f5f2;--mut:#aab4ad;--acc:#ffd43b;--ok:#2ea44f}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.w{max-width:1120px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left))}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.me{display:flex;align-items:center;gap:12px;font-weight:800;text-decoration:none}
+nav{display:flex;gap:4px}
+nav a{padding:10px 12px;text-decoration:none;color:var(--mut);font-weight:600;font-size:16px}
+nav a:hover{color:var(--ink)}
+h1,h2,h3{font-weight:900;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px)}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px}
+h3{font-size:clamp(24px,3vw,32px)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-block:40px 88px}
+.hero p{color:var(--mut);font-size:19px;margin:20px 0 28px;max-width:34ch}
+.pics{position:relative;padding:0 0 13% 12%}
+.pics img{border-radius:18px;box-shadow:0 24px 60px #0009;border:2px solid #ffffff14}
+.pics .a{width:84%;aspect-ratio:1;object-fit:cover;margin-left:auto;transform:rotate(2deg)}
+.pics .b{position:absolute;left:0;bottom:0;width:66%;transform:rotate(-3deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border:2px solid var(--line);border-radius:14px;background:none;color:var(--ink);font:800 17px/1.2 Inter,-apple-system,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--mut)}
+.y{background:var(--acc);border-color:var(--acc);color:#141414}
+.y:hover{background:#ffde66;border-color:#ffde66}
+.done{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+section{padding-block:72px;border-top:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.proj+.proj{margin-top:72px}
+.proj.r>.im{order:2}
+.im img{width:100%;border-radius:18px;border:2px solid #ffffff14}
+.im .sq{aspect-ratio:4/3;object-fit:cover;object-position:50% 100%}
+.proj p{color:var(--mut);margin:14px 0 18px}
+.proj ul{padding-left:20px;margin-bottom:26px}
+.proj li{margin-block:6px}
+.proj li::marker{color:var(--acc)}
+.prompt{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+.prompt p{color:var(--mut);margin-top:12px}
+.prompt .act{display:grid;gap:12px}
+#msg:empty{display:none}#msg{font-size:15px;text-align:center;color:var(--mut)}
+.follow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.follow h2{margin:0}
+footer{padding-block:28px;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:760px){
+ .hero,.proj,.prompt{grid-template-columns:1fr}
+ .hero{gap:36px;padding-block:24px 64px}
+ .proj{gap:24px}.proj.r>.im{order:0}
+ section{padding-block:56px}
+ nav a{padding:10px 8px}
+}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="me" href="/">Umut Serkan</a>
+  <nav aria-label="Menü"><a href="#projeler">Projeler</a><a href="#promptlar">Promptlar</a></nav>
+</div></header>
+
+<main>
+<div class="w hero">
+  <div>
+    <h1>Evdeki işleri Claude’la çözüyorum</h1>
+    <p>Yaptıklarımı videoya çekiyorum, kullandığım promptları da burada paylaşıyorum.</p>
+    <div class="row"><a class="btn y" href="#promptlar">Promptlara bak</a><a class="btn" href="#projeler">Projeler</a></div>
+  </div>
+  <div class="pics">
+    <img class="a" src="img/namaz.webp" width="1080" height="1090" alt="Yeşil 3D baskı standın içinde namaz vakti ekranı">
+    <img class="b" src="img/tv-sonra.webp" width="1280" height="720" alt="Televizyonun sade ana ekranı">
+  </div>
+</div>
+
+<section id="projeler"><div class="w">
+  <h2>Projeler</h2>
+
+  <article class="proj">
+    <div class="im"><img class="sq" src="img/namaz.webp" width="1080" height="1090" loading="lazy" alt="Eski telefonda çalışan namaz vakti uygulaması"></div>
+    <div>
+      <h3>Babaannem için namaz uygulaması</h3>
+      <p>Babaannem namazını kılıp kılmadığını unutuyordu. Evde boşta duran eski telefonu ona özel bir ekrana çevirdim.</p>
+      <ul>
+        <li>"Kıldım"a basmazsa sesli uyarı veriyor</li>
+        <li>İnternetsiz çalışıyor, yazıları büyük</li>
+        <li>Standını 3D yazıcıdan bastım</li>
+      </ul>
+      <a class="btn" href="https://www.instagram.com/umutserk4n/">Instagram'da gör</a>
+    </div>
+  </article>
+
+  <article class="proj r">
+    <div class="im"><img src="img/tv-sonra.webp" width="1280" height="720" loading="lazy" alt="Temizlikten sonra televizyonun ana ekranı"></div>
+    <div>
+      <h3>Televizyonumu temizledim</h3>
+      <p>Televizyonum reklam ve gereksiz uygulamalarla doluydu. Tek promptla başladım, gerisini Claude yaptı.</p>
+      <ul>
+        <li>28 uygulama kapandı</li>
+        <li>Yerine sade bir ana ekran geldi</li>
+        <li>Tek komutla eski haline dönüyor</li>
+      </ul>
+      <div class="row"><a class="btn y" href="#promptlar">Promptu al</a><a class="btn" href="https://www.instagram.com/umutserk4n/">Instagram'da gör</a></div>
+    </div>
+  </article>
+</div></section>
+
+<section id="promptlar"><div class="w">
+  <h2>Promptlar</h2>
+  <article class="prompt">
+    <div>
+      <h3>TV temizleme promptu</h3>
+      <p>Android TV ve Google TV için. Bilgisayarda Claude Code gerekiyor, bilgisayar ve televizyon aynı Wi-Fi'da olmalı.</p>
+    </div>
+    <div class="act">
+      <button class="btn y" id="copy" type="button" data-src="tv/prompt.txt">Promptu kopyala</button>
+      <a class="btn" href="tv/">Adım adım anlatım</a>
+      <div id="msg" role="status" aria-live="polite"></div>
+    </div>
+  </article>
+</div></section>
+
+<section><div class="w follow">
+  <h2>Yeni videolar burada</h2>
+  <div class="row"><a class="btn" href="https://www.instagram.com/umutserk4n/">Instagram</a><a class="btn" href="https://www.tiktok.com/@umutserk4n">TikTok</a></div>
+</div></section>
+</main>
+
+<footer><div class="w">Umut Serkan · @umutserk4n</div></footer>
+
+<script>
+{
+  const b=document.getElementById("copy"),m=document.getElementById("msg");
+  let text="";
+  const ready=fetch(b.dataset.src).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>text=t).catch(()=>{});
+  const old=t=>{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;top:0;opacity:0";document.body.append(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch{}a.remove();return ok};
+  b.addEventListener("click",async()=>{
+    if(!text)await ready;
+    let ok=false;
+    if(text){try{await navigator.clipboard.writeText(text);ok=true}catch{ok=old(text)}}
+    if(!ok){m.textContent="Kopyalanamadı, anlatım sayfasından dene.";return}
+    b.classList.add("done");b.textContent="Kopyalandı";m.textContent="Şimdi bilgisayarda Claude Code'a yapıştır.";
+    setTimeout(()=>{b.classList.remove("done");b.textContent="Promptu kopyala"},4000);
+  });
+}
+</script>
+</body>
+</html>
