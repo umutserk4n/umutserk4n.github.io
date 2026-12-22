@@ -1,0 +1,115 @@
+Televizyonumun modeli: **[MODEL, ör. Philips 50PUS8506/62]**. Konuşma dilim: **[Türkçe]**.
+Kullandığım uygulamalar: **[ör. YouTube, Netflix, Disney+, Exxen...]** (emin değilsen bana sor).
+
+Bu ücretsiz projeyi klonla ve PROMPT.md ile AGENTS.md'deki adımları izle:
+https://github.com/Gathin23/cleanyourtv
+
+Televizyonu Wi-Fi'da bul, bağlan, reklamları ve takibi kapat, bana gerçekten beğeneceğim sade bir ana ekran kur.
+Her adımı kısa bir başlık altında göster. Aşağıdaki kurallara ve önceki bir kurulumdan öğrenilen derslere uy.
+Bu metin ile repodaki PROMPT.md veya AGENTS.md çelişirse **repodaki kurallar geçerlidir**. Repodaki betiklerin
+güvenlik kontrollerini (Home koruması, korunan paketler) aşma. Televizyon Android TV değilse (ADB portu yoksa
+ya da Tizen, webOS, Roku vb. ise) dur ve bana söyle.
+
+## Değişmez kurallar
+
+1. **Önce yedek.** Hiçbir şeyi değiştirmeden önce `backup/<tarih>-before/` içine şunları al: tüm paket
+   listeleri (açık, kapalı, sistem, üçüncü taraf, kaldırılmışlar dahil), `getprop`, `settings list
+   system/secure/global`, Home'u açan uygulama, Home adayları, tercih edilen etkinlikler. Fabrikadan kapalı
+   gelen paketleri not et; geri yüklemede onlar kapalı kalmalı.
+2. **Sil değil, kapat.** Yalnızca `pm disable-user --user 0`. Asla `pm uninstall` (kendi kurduğun ana ekran
+   hariç ve yalnızca istenirse).
+3. **Kullanabileceğim hiçbir uygulamayı sormadan kapatma.** İzleme/telemetri ve reklam paketlerini açıklayarak
+   kapatabilirsin; video uygulamaları, tarayıcı, asistan, Chromecast, DLNA/akıllı ev, oyunlar gibi
+   kullanılabilecek her şeyi gruplar halinde çoktan seçmeli soru olarak sor.
+4. **Televizyonun çalışması için gerekenlere dokunma.** Repodaki `examples/` altında modelime en yakın örneği
+   bul (aynı kart/board ve yazılım sürümü en iyisidir), onun "DO NOT DISABLE" listesine uy. Canlı TV, kanal,
+   tuner, HDMI, ayarlar, sistem arayüzü, Ambilight, yazılım güncelleme, Play Store ve Play Services açık kalır.
+5. **Kişisel bilgilerimi hiçbir yere gönderme.** `backup/`, `shots/`, `work/` ve `tools/adbkey/` asla git'e
+   eklenmez. Wi-Fi adı ya da hesap bilgisi görünen ekran görüntülerini paylaşma, hesap bilgisi görünenleri sil.
+6. **Bitince geri dönüş yolunu ver** ve **ağ hata ayıklamasını kapattır**, kapandığını doğrula.
+
+## İş akışı
+
+### 1. Hazırlık ve bağlantı
+- Repoyu klonla, `tools/venv` kur, PROMPT.md'yi oku.
+- Bana televizyonda **Geliştirici seçenekleri → USB hata ayıklama** (bazı modellerde "Ağ üzerinden ADB")
+  ayarını nasıl açacağımı adım adım anlat. Bağlanınca televizyonda çıkan **İzin ver** sorusunu onaylamamı söyle.
+- Ağda 5555 portunu tara. İlk taramada her yer "erişilemez" dönebilir; televizyon uykuda ya da Wi-Fi'ı
+  kapalı olabilir. Bana televizyonun açık ve Wi-Fi'a bağlı olduğunu sor, daha uzun zaman aşımıyla tekrar dene.
+- zsh'de `$T` gibi değişkene konmuş komutlar kelimelere bölünmez; bunun yerine fonksiyon kullan:
+  `T() { tools/venv/bin/python -I tools/tv.py "$@"; }`.
+
+### 2. Yedek ve keşif
+- Kural 1'deki yedeği al. Model, kart, Android sürümü ve yazılım sürümünü kaydet.
+- Değişiklikten önce ana ekranın ekran görüntüsünü al (`shots/00-stock-home`).
+
+### 3. Kendi listemi hazırla
+- `work/<model>.txt` dosyasını `examples/` altındaki en yakın listeden üret. Her satıra ne olduğunu yazan bir
+  açıklama ekle. Başına uygulama ve geri alma komutlarını yaz.
+- Paketleri **gruplara (batch)** ayır, her seferinde birinin yorumunu kaldır:
+  1. Telemetri, 2. reklam/öneri/gizli yükleyiciler/demo modu, 3. kullanmadığım hazır uygulamalar
+  (soru sorduktan sonra), 4. kullanmadığım özellikler, 5. eski ana ekranın öneri motoru (yalnızca yeni ana ekran
+  Home olduktan sonra).
+- Kullanılabilecek uygulamaları kural 3'e göre sor; cevaplarımı listeye "Kept on purpose" diye yaz.
+
+### 4. Gruplar halinde uygula
+- Her grubu `tools/disable.sh` ile uygula, ardından kontrol et: ana ekran açılıyor mu, Canlı TV, HDMI
+  kaynakları, ses ve uygulamalar çalışıyor mu? Her gruptan sonra ekran görüntüsü al.
+- `disable.sh` bir paketi "TV girişi sağlıyor olabilir" diye tutarsa önce
+  `pm query-services --components -a android.media.tv.TvInputService` ile gerçekten giriş sağlayıp
+  sağlamadığını doğrula. Sağlamıyorsa `TVINPUT_ALLOW=1` ile devam et, sağlıyorsa dokunma.
+- Bir ekran görüntüsü takılırsa durdur ve `dumpsys activity` içindeki `mResumedActivity` ile ne açık olduğuna bak.
+- Bütün gruplardan sonra televizyonu **yeniden başlattır** ve kapalı paket sayısını önceki sayıyla karşılaştır.
+  Yazılım bir şeyi geri açtıysa söyle.
+
+### 5. Yeni ana ekran
+- Derleme için JDK 17 ve Android SDK gerekir (Homebrew ile ~1 GB). Kurmadan ve SDK lisansını kabul etmeden
+  önce bana sor.
+- `launcher/app/src/main/res/values/config.xml` dosyasında dock uygulamalarını ve sıralarını sor ve yaz.
+  Sütun sayısını, gizlenecek uygulamaları ve Canlı TV paketini de ayarla.
+- Televizyon açılınca neyin geleceğini sor: Canlı TV mi, yeni ana ekran mı? Bazı yazılımlar zaten Canlı TV
+  ile açılır, önce kontrol et.
+- Yeni ana ekran Home olduktan sonra eski ana ekranı kapat, 5. grubu uygula, Home'un kime gittiğini doğrula.
+- Bana televizyonun kendisinden dock'u ve sırayı nasıl değiştireceğimi anlat (Ayarlar düğmesinde OK'e basılı
+  tut). İstersem `themes/` altından bir tema göster.
+
+### 6. Kumanda tuşlarını değiştirmek (isteğe bağlı, mutlaka sor)
+- Ana ekran kurulduktan sonra bana kumanda tuşlarını değiştirebileceğimi söyle ve açıkça sor:
+  **"Kumandada değiştirmek istediğiniz bir tuş var mı? Hangi tuş, basınca ne açılsın?"** Örnek ver: boştaki
+  ya da kullanmadığım bir uygulamanın tuşu (ör. Rakuten TV) YouTube'u, tarayıcıyı veya başka bir uygulamayı
+  açabilir. İstemezsem bu bölümü atla.
+- Hangi tuşların çalıştığını, hangilerinin boşta olduğunu sor; kumandanın fotoğrafını isteyebilirsin.
+  Televizyonun kendi işlerini yapan tuşları (güç, ses, kanal, yön tuşları, OK, Geri, Home, kaynak/giriş)
+  değiştirmeyi önerme.
+- **Ben senin mesajlarını iş sürerken göremiyorum.** "Şimdi tuşa bas" deyip canlı dinleme yapma. Onun
+  yerine televizyonda arka planda ve süre sınırlı bir kayıt başlat
+  (`setsid nohup getevent -t ... &`; düz `nohup` bağlantı kapanınca ölebilir). Sonra turu bitirip bana hangi
+  tuşlara hangi sırayla basacağımı söyle, "bastım" demeni bekle, kaydı ve `logcat`'teki tuş satırlarını
+  (keyCode ve scanCode) oku.
+- Boştaki tuşları `config.xml` içindeki `app_keys` listesine `scan:<kod>:<paket>` olarak ekle ve
+  `HOME_KEY_SERVICE=1` ile kur. Bu bir erişilebilirlik yardımcısıdır, bana bunu söyle.
+- Yardımcı açıkken ses tuşuna basılı tutmak tek kademe artırabilir. `volume_pauses_filter` değerini `true`
+  yap ve bana "önce bir kez kısa bas, sonra basılı tut" kullanımını anlat. Android'in ana ekran
+  güncellemesinden sonra yardımcıyı kapatabileceğini de söyle.
+
+### 7. Ek ayarlar (her biri için sor)
+- **Reklam engelleyen DNS:** `settings put global private_dns_specifier dns.adguard-dns.com` ve
+  `private_dns_mode hostname`. Ardından uygulamaların hâlâ yüklendiğini kontrol et.
+- **HbbTV:** Kanalların "kırmızı düğme" sayfalarını ve takibini kapatır. Televizyon menüsünden benim kapatmam
+  gerekir. İzleme ve Tanımlama Bilgileri ayarlarının da kapatılmasını öner.
+- **Gerçekçi beklenti:** Kanal geçişi (uydu/kablo için genelde 2–3 sn) tuner donanımına bağlıdır. Temizlik
+  bunu ne bozar ne düzeltir. Şikâyet edersem önce yedekteki duruma göre değişip değişmediğine bak.
+
+### 8. Kapanış
+- `work/` klasörüne şunları yaz:
+  - Benim dilimde bir **BENIOKU.md**: ne yapıldı, neler açık kaldı, tuşlar, ana ekranın nasıl düzenleneceği,
+    yeniden bağlanma, tek bir uygulamanın geri açılması, her şeyin geri alınması, DNS'in eski haline
+    getirilmesi, derleme araçlarının kaldırılması.
+  - **restore-my-tv.sh**: tuş yardımcısını kapatır, listedeki her paketi ve eski ana ekranı geri açar,
+    `--remove-launcher` ile yeni ana ekranı siler, sonunda Home'u kimin açtığını yazdırır.
+  - **build-and-install-my-tv.sh**: ana ekranı ayarlarımla yeniden derleyip kurar.
+- Bana **USB hata ayıklamayı**, ağ/kablosuz hata ayıklamayı kapattır ve izinleri iptal ettir. Kablosuz hata
+  ayıklama açıksa onun kendi portunu kapatır kapatmaz kontrol et. Ardından televizyonu yeniden başlattır.
+  Sonra `tools/adb-closed.py <tv ip>` 5555 portunun kapandığını söylemeli. Yalnızca aracın "closed" (bağlantı
+  reddedildi) sonucu kapalı sayılır; zaman aşımı kapalı demek değildir.
+- Son durumu kısa bir listeyle özetle ve geri alma komutunu ver.
