@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sorun bildir · Retropik</title>
+<meta name="description" content="Retropik uygulamasındaki sorunu bildir.">
+<meta name="theme-color" content="#0f1512">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://umutserkan.com/projeler/retropik/sorun/">
+<link rel="icon" href="/img/ikon.svg?v=4" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800;900&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/stil.css?v=21">
+<style>
+.kutu{max-width:640px;padding-block:28px 60px}.kutu h1{margin-bottom:14px}.kutu p{color:var(--mut);margin-bottom:18px}
+textarea{width:100%;min-height:130px;background:#0b100d;color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:14px;font:16px/1.5 Inter,sans-serif;margin:8px 0 18px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border-radius:14px;padding:16px;font:14px/1.6 ui-monospace,Menlo,monospace;color:var(--mut);margin-bottom:22px}label{font-weight:700}.btn{width:100%;margin-bottom:12px}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="me" href="/"><img src="/img/logo.svg?v=3" width="38" height="40" alt="">Umut Serkan</a></div></header>
+<main><div class="w kutu">
+  <h1>Sorunu yaz, bana gönder</h1>
+  <p>Mesajı kopyalayıp Instagram'dan atman yeterli. Bu sayfa hiçbir şeyi kendisi göndermez.</p>
+  <label for="ne">Ne oldu?</label>
+  <textarea id="ne" placeholder="Örnek: Listeye basınca şarkı açılmıyor."></textarea>
+  <label>Mesaja eklenecek bilgiler</label>
+  <pre id="bilgi" style="margin-top:8px">Telefon bilgisi gelmedi. Uygulamadaki SORUN BİLDİR kodunu okut ya da modelini elle yaz.</pre>
+  <button class="btn y" id="kop" type="button">Mesajı kopyala</button>
+  <a class="btn" href="https://ig.me/m/umutserk4n" target="_blank" rel="noopener">Instagram'da mesaj aç</a>
+</div></main>
+<script>
+(function(){
+  var ad=["Sürüm","Telefon","Android","WebView","Ekran","Çizim","Kenar","Tema","Spotify","İnternet","Pil","Son hatalar"],T=["Neon","Kaset","Teyp","Teknolojik","El konsolu","Renkli","Sade","Gece"],b=document.getElementById("bilgi"),k=document.getElementById("kop"),x="";
+  if(location.hash.length>5){
+    x=decodeURIComponent(location.hash.slice(1).replace(/%(?![0-9a-f]{2})/gi,"")).slice(0,800).split("|").slice(0,12).map(function(q,i){q=q.replace(/_/g," ");return ad[i]+": "+(i===7?T[+q]||q:q||"yok")}).join("\n");
+    b.textContent=x;
+  }
+  k.onclick=function(){
+    var t=document.createElement("textarea"),ok=false;t.value="Retropik sorunu\n"+(document.getElementById("ne").value.trim()||"(açıklama yazılmadı)")+(x?"\n\n"+x:"");
+    t.style.cssText="position:fixed;top:0;opacity:0;font-size:16px";document.body.appendChild(t);t.focus();t.setSelectionRange(0,9999);
+    try{ok=document.execCommand("copy")}catch(e){}
+    document.body.removeChild(t);k.classList.toggle("done",ok);k.textContent=ok?"Kopyalandı, şimdi Instagram'ı aç":"Kopyalanamadı, elle seç";
+  };
+})();
+</script>
+</body>
+</html>
