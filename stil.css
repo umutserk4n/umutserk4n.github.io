@@ -29,6 +29,15 @@ h3{font-size:clamp(20px,2vw,23px)}
 @keyframes uc{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
 .kayit{animation:kayit 1.6s steps(2,jump-none) infinite}
 @keyframes kayit{to{opacity:.15}}
+.stand{transform:translate(-14px,0)}
+.retro{--rz:#0d0a1c;--ra:#45e0f0;--rb:#a06bff;--rk:#ff4fa3}
+.rz{fill:var(--rz)}.ra{fill:var(--ra)}.rb{fill:var(--rb)}.rk{fill:var(--rk)}
+.cubuk rect{transform-box:fill-box;transform-origin:50% 100%;animation:cubuk 1s steps(5) infinite alternate}
+@keyframes cubuk{0%{transform:scaleY(.2)}30%{transform:scaleY(.75)}55%{transform:scaleY(.4)}80%{transform:scaleY(1)}100%{transform:scaleY(.55)}}
+.makara{transform-box:fill-box;transform-origin:center;animation:makara 2.4s linear infinite}@keyframes makara{to{transform:rotate(360deg)}}
+.sure{transform-box:fill-box;transform-origin:0 50%;animation:sure 40s linear infinite}@keyframes sure{from{transform:scaleX(.05)}}
+.nokta{animation:kayit 2s steps(2,jump-none) infinite}
+.dugme{transform-box:fill-box;transform-origin:center;animation:dugme 8s ease-in-out infinite}@keyframes dugme{0%,40%,100%{transform:rotate(-35deg)}50%,90%{transform:rotate(40deg)}}
 .me{display:inline-flex;align-items:center;gap:12px}.me img{display:block;width:auto;height:40px}
 .bant{background:#173024;border:0;padding-block:56px 64px}
 .sari{background:var(--acc);color:#141414;padding-block:12px}.sari .w{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 20px}
@@ -62,7 +71,7 @@ section{padding-block:52px;border-top:1px solid var(--line)}
 .follow h2{margin:0}
 footer{padding-block:14px;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
 @media(max-width:760px){
- .giris{grid-template-columns:1fr}.hero h1{font-size:clamp(26px,7.6vw,36px)}.masa{width:860px;max-width:none;margin:104px 0 0 calc(50% - 440px)}.genis{display:none}.duvar{transform:translate(576px,-240px)}
+ .giris{grid-template-columns:1fr}.hero h1{font-size:clamp(26px,7.6vw,36px)}.masa{width:860px;max-width:none;margin:104px 0 0 calc(50% - 440px)}.genis,.yazici{display:none}.retro{transform:translate(-188px,35.7px) scale(.92)}.stand{transform:translate(-45px,0)}.lamba,.huzme{transform:translate(-50px,0)}.duvar{transform:translate(576px,-240px)}
  .etiket,.urun:hover .etiket{transform:scale(1.5);transform-box:fill-box;transform-origin:center}.kagit{height:240px}
  .bant{padding-block:56px 64px}.prompt{grid-template-columns:1fr}.intro{margin-top:-16px}
   section:not(.son){padding-block:56px}
@@ -97,6 +106,6 @@ footer{padding-block:14px;color:var(--mut);font-size:15px;border-top:1px solid v
 .sonraki{display:inline-block;margin-top:16px;padding:10px 0;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px}.sonraki:hover{color:var(--acc)}
 .intro{color:var(--mut);font-size:17px;margin:-24px 0 40px}
 nav [aria-current]{color:var(--acc)}
-@media(prefers-reduced-motion:reduce){html,.slide{scroll-behavior:auto}.uc,.kayit{animation:none}}
+@media(prefers-reduced-motion:reduce){html,.slide{scroll-behavior:auto}.uc,.kayit,.cubuk rect,.makara,.sure,.nokta,.dugme{animation:none}.cubuk rect:nth-child(odd){transform:scaleY(.6)}}
 @media(max-width:760px){.detay{grid-template-columns:minmax(0,1fr);padding-block:12px 40px}.bilgi .btn.y{width:100%}}
 .son{padding-block:8px}.son .follow{flex-wrap:nowrap;gap:12px}.son h2{font-size:clamp(17px,1.8vw,21px)}.son .row{flex-wrap:nowrap;gap:8px}.son .btn{position:relative;min-height:36px;padding:0 14px;font-size:14px}.son .btn::after{content:"";position:absolute;inset:-5px 0}
